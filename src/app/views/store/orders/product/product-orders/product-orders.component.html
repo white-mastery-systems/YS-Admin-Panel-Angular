@@ -178,7 +178,9 @@
                           @if (x.order_by=='admin') {
                             <div class="ribbon-band blue-band">Manual Order</div>
                           }
-                          @if (x.order_by=='guest') {
+                          @if (x.whatsapp_order && commonService.store_details?._id==configData.whatsapp_order_store_id) {
+                            <div class="ribbon-band-left green-band">WhatsApp Order</div>
+                          } @else if (x.order_by=='guest') {
                             <div class="ribbon-band yellow-band">Guest Order</div>
                           }
                           <div class="col-md-8 col-6 first_col px-0 cursor" (click)="capturePageData();" routerLink="/orders/product/{{params?.type}}/{{params?.customer_id}}/{{x._id}}">
@@ -276,7 +278,9 @@
                           @if (x.order_by=='admin') {
                             <div class="ribbon-band blue-band">Manual Order</div>
                           }
-                          @if (x.order_by=='guest') {
+                          @if (x.whatsapp_order && commonService.store_details?._id==configData.whatsapp_order_store_id) {
+                            <div class="ribbon-band-left green-band">WhatsApp Order</div>
+                          } @else if (x.order_by=='guest') {
                             <div class="ribbon-band yellow-band">Guest Order</div>
                           }
                           <div class="col-md-9 col-6 first_col px-0 cursor" (click)="capturePageData();" routerLink="/orders/product/{{params?.type}}/{{params?.customer_id}}/{{x._id}}">
@@ -358,7 +362,10 @@
                     [@animate]="{value:'*',params:{delay: (i*100)+'ms', y:'50px'}}">
                     <div *ngIf="x.quick_order_id" class="ribbon-band pink-band">Quick Order</div>
                     <div *ngIf="x.order_by=='admin'" class="ribbon-band blue-band">Manual Order</div>
-                    <div *ngIf="x.order_by=='guest'" class="ribbon-band yellow-band">Guest Order</div>
+                    <div *ngIf="x.whatsapp_order && commonService.store_details?._id==configData.whatsapp_order_store_id; else guestBand" class="ribbon-band green-band">WhatsApp Order</div>
+                    <ng-template #guestBand>
+                      <div *ngIf="x.order_by=='guest'" class="ribbon-band yellow-band">Guest Order</div>
+                    </ng-template>
                     <div class="col-md-7 col-7 first_col px-0 cursor" (click)="capturePageData();"
                       routerLink="/orders/product/{{params?.type}}/{{params?.customer_id}}/{{x._id}}">
                       <p class="w-30 w-sm-100 m-b-0 light-font">#{{x.order_number}}</p>

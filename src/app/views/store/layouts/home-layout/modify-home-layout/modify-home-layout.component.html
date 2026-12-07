@@ -96,7 +96,7 @@
                     </div>
                     <div class="h-100 d-flex align-items-end">
                       <div class="custom-file mt-2">
-                        <input type="file" name="layout_img" class="custom-file-input" [required]="!x.desktop_img" (change)="fileChangeListener('desktop', i, $event)"
+                        <input type="file" name="layout_img" class="custom-file-input" [required]="layoutDetails?.type!='cta' && !x.desktop_img" (change)="fileChangeListener('desktop', i, $event)"
                           [accept]="(layoutDetails?.type=='primary_slider' && i===0)? 'image/jpeg': 'image/gif, image/jpeg, image/png, image/webp'">
                           <label class="custom-file-label">Choose file</label>
                         </div>
@@ -147,7 +147,7 @@
                         </div>
                         <div class="h-100 d-flex align-items-end">
                           <div class="custom-file mt-2">
-                            <input type="file" name="layout_img" class="custom-file-input" [required]="!x.mobile_img" (change)="fileChangeListener('mobile', i, $event)"
+                            <input type="file" name="layout_img" class="custom-file-input" [required]="layoutDetails?.type!='cta' && !x.mobile_img" (change)="fileChangeListener('mobile', i, $event)"
                               [accept]="(layoutDetails?.type=='primary_slider' && i===0)? 'image/jpeg': 'image/gif, image/jpeg, image/png, image/webp'">
                               <label class="custom-file-label">Choose file</label>
                             </div>
@@ -600,7 +600,7 @@
                                       </div>
                                     }
                                     <!-- Btn -->
-                                    @if (layoutDetails?.type=='primary_slider' || layoutDetails?.type=='slider' || layoutDetails?.type=='secondary' || layoutDetails?.type=='testimonial' || layoutDetails.type=='highlighted_section' || layoutDetails.type=='multiple_highlighted_section') {
+                                    @if (layoutDetails?.type=='primary_slider' || layoutDetails?.type=='slider' || layoutDetails?.type=='secondary' || layoutDetails?.type=='testimonial' || layoutDetails.type=='highlighted_section' || layoutDetails.type=='multiple_highlighted_section' || layoutDetails.type=='featured_section') {
                                       <div class="col-md-12 form-group mb-3">
                                         <label class="checkbox checkbox-primary">
                                           <input class="form-check-input" type="checkbox" name="btn_status{{i}}" [(ngModel)]="x.btn_status" (change)="x.btn_text='';" #btn_status="ngModel">

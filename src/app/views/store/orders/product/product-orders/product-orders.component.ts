@@ -39,7 +39,7 @@ export class ProductOrdersComponent implements OnInit {
     public commonService: CommonService, config: NgbModalConfig, public modalService: NgbModal, private atp: AmazingTimePickerService
   ) {
     config.backdrop = 'static'; config.keyboard = false;
-    pdfMake.vfs = (pdfFonts as any).pdfMake.vfs;
+    pdfMake.vfs = (pdfFonts as any).pdfMake?.vfs ?? (pdfFonts as any);
   }
 
   onOpenFilterModal(modalName) {
