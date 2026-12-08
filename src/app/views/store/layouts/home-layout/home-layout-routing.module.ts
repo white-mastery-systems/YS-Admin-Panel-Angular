@@ -4,8 +4,8 @@ import { HomeLayoutComponent } from './home-layout.component';
 
 const routes: Routes = [
   { path: '', component: HomeLayoutComponent },
-  { path: 'grid/:layout_id', loadChildren: () => import('./grid-card-list/grid-card-list.module').then(m => m.GridCardListModule) },
   { path: 'grid/:layout_id/:card_id', loadChildren: () => import('./grid-card-list/grid-card-list.module').then(m => m.GridCardListModule) },
+  { path: 'grid/:layout_id', loadChildren: () => import('./grid-card-list/grid-card-list.module').then(m => m.GridCardListModule) },
   { path: ':layout_id', loadChildren: () => import('./modify-home-layout/modify-home-layout.module').then(m => m.ModifyHomeLayoutModule) }
 ];
 

@@ -53,7 +53,7 @@ export class ProductOrderDetailsComponent implements OnInit {
     private router: Router, private api: OrderService, public commonService: CommonService, private extrasApi: ProductExtrasApiService,
     private customerApi: CustomerApiService, private atp: AmazingTimePickerService, private datepipe: DatePipe
   ) {
-    pdfMake.vfs = (pdfFonts as any).pdfMake.vfs;
+    pdfMake.vfs = (pdfFonts as any).pdfMake?.vfs ?? (pdfFonts as any);
   }
 
   ngOnInit() {
