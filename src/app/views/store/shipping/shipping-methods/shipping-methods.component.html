@@ -273,6 +273,12 @@
                 <label>Order Amount ({{commonService.store_currency?.country_code}})</label>
                 <input type="number" name="amount" class="form-control" [(ngModel)]="calcForm.amount" (input)="calcForm.shipping_price=null;" appNumberOnly required />
               </div>
+              @if (calcForm.shipping_method?.per_product_shipping) {
+                <div class="col-md-6 form-group mb-3">
+                  <label>Quantity</label>
+                  <input type="number" name="qty" class="form-control" [(ngModel)]="calcForm.qty" (input)="calcForm.shipping_price=null;" appNumberOnly required />
+                </div>
+              }
               @if (calcForm.shipping_price!=null) {
                 <div class="col-md-12 mt-3">
                   <h5>Shipping Cost: <b>{{calcForm.shipping_price | currency: commonService.store_currency?.country_code:'symbol':commonService.cFormat}}</b></h5>

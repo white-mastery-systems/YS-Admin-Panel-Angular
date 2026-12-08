@@ -53,7 +53,7 @@ export class CatalogPageImageComponent implements OnInit {
               });
             }
           } else if (this.layoutDetails.type === 'faq') {
-            this.maxImgCount = 20;
+            this.maxImgCount = 50;
             this.layoutDetails.image_list = [];
             if (!this.layoutDetails.faq_list?.length) {
               this.layoutDetails.faq_list = [this.getDefaultFaqItem()];
@@ -354,7 +354,8 @@ export class CatalogPageImageComponent implements OnInit {
       ...this.getDefaultFaqItem(index + 1),
       ...item,
       rank: Number(item?.rank) > 0 ? Number(item.rank) : index + 1
-    }));
+    })).sort((a, b) => a.rank - b.rank)
+      .map((item, index) => ({ ...item, rank: index + 1 }));
   }
 
   addFaqItem() {

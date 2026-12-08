@@ -5354,6 +5354,16 @@ input[type=file] {
   color: white;
 }
 
+.ribbon-band-left {
+  position: absolute !important;
+  left: 16px;
+  top: 0px;
+  padding: 2px 15px;
+  font-size: 8px;
+  border-radius: 0px 0px 8px 8px;
+  color: white;
+}
+
 .pink-band {
   background: #F9F9F9 !important;
   color: #E0717B !important;

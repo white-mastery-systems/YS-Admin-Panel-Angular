@@ -633,8 +633,20 @@ export class CreateProductOrderComponent implements OnInit {
           let domesticList = result.list.filter(obj => obj.shipping_type=='Domestic');
           for(let data of domesticList)
           {
+            // per product shipping (takes precedence over zone based, matching server logic)
+            if(data.per_product_shipping) {
+              let shippingPrice = data.shipping_price * (this.cart_qty || 1);
+              if(data.free_shipping) {
+                if(this.cart_total >= data.minimum_price) shippingPrice = 0;
+              }
+              let shipData: any = {
+                _id: data._id, name: data.name, tracking_link: data.tracking_link,
+                shipping_price: shippingPrice, delivery_time: data.delivery_time
+              }
+              this.shipping_list.push(shipData);
+            }
             // zone based
-            if(data.domes_zone_status) {
+            else if(data.domes_zone_status) {
               this.findDomesticPrice(data.domes_zones, shippingAddress, this.cart_weight).then((respData: any) => {
                 if(respData) {
                   if(data.free_shipping) {
@@ -649,12 +661,13 @@ export class CreateProductOrderComponent implements OnInit {
             }
             // non-zone based
             else {
+              let shippingPrice = data.shipping_price;
               if(data.free_shipping) {
-                if(this.cart_total >= data.minimum_price) data.shipping_price = 0;
+                if(this.cart_total >= data.minimum_price) shippingPrice = 0;
               }
               let shipData: any = {
                 _id: data._id, name: data.name, tracking_link: data.tracking_link,
-                shipping_price: data.shipping_price, delivery_time: data.delivery_time
+                shipping_price: shippingPrice, delivery_time: data.delivery_time
               }
               this.shipping_list.push(shipData);
             }
@@ -665,8 +678,20 @@ export class CreateProductOrderComponent implements OnInit {
           let internationalList = result.list.filter(obj => obj.shipping_type=='International');
           for(let data of internationalList)
           {
+            // per product shipping (takes precedence over zone based, matching server logic)
+            if(data.per_product_shipping) {
+              let shippingPrice = data.shipping_price * (this.cart_qty || 1);
+              if(data.free_shipping) {
+                if(this.cart_total >= data.minimum_price) shippingPrice = 0;
+              }
+              let shipData: any = {
+                _id: data._id, name: data.name, tracking_link: data.tracking_link,
+                shipping_price: shippingPrice, delivery_time: data.delivery_time
+              }
+              this.shipping_list.push(shipData);
+            }
             // zone based
-            if(data.inter_zone_status) {
+            else if(data.inter_zone_status) {
               this.findInternatioanlPrice(data.inter_zones, shippingAddress, this.cart_weight).then((respData: any) => {
                 if(respData) {
                   if(data.free_shipping) {
@@ -681,12 +706,13 @@ export class CreateProductOrderComponent implements OnInit {
             }
             // non-zone based
             else {
+              let shippingPrice = data.shipping_price;
               if(data.free_shipping) {
-                if(this.cart_total >= data.minimum_price) data.shipping_price = 0;
+                if(this.cart_total >= data.minimum_price) shippingPrice = 0;
               }
               let shipData: any = {
                 _id: data._id, name: data.name, tracking_link: data.tracking_link,
-                shipping_price: data.shipping_price, delivery_time: data.delivery_time
+                shipping_price: shippingPrice, delivery_time: data.delivery_time
               }
               this.shipping_list.push(shipData);
             }

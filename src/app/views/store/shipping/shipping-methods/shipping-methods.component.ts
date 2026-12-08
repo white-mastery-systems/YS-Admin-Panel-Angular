@@ -66,7 +66,12 @@ export class ShippingMethodsComponent implements OnInit {
   onCalculate() {
     this.calcForm.shipping_price = null;
     let selectedShipping = this.calcForm.shipping_method;
-    if(selectedShipping.shipping_type=='Domestic') {
+    if(selectedShipping.per_product_shipping) {
+      this.calcForm.shipping_price = selectedShipping.shipping_price * (this.calcForm.qty || 1);
+      if(selectedShipping.free_shipping && selectedShipping.minimum_price <= this.calcForm.amount)
+        this.calcForm.shipping_price = 0;
+    }
+    else if(selectedShipping.shipping_type=='Domestic') {
       if(!selectedShipping.domes_zone_status) {
         this.calcForm.shipping_price = selectedShipping.shipping_price;
         if(selectedShipping.free_shipping && selectedShipping.minimum_price <= this.calcForm.amount)
