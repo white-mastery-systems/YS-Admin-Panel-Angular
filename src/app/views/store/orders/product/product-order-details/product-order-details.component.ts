@@ -46,6 +46,8 @@ export class ProductOrderDetailsComponent implements OnInit {
   slip_details: any = {}; vendorDetails: any = {};
   ghanaPostDestinations: any = []; currDate: Date = new Date();
   customerContNum: string;
+  customizationPdfReady: boolean = true;
+  storeLogoReady: boolean = true;
   storeLogo: any; tempImage: any = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAABU1BMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgL////kjDcZAAAAcHRSTlMAAQIEBQYHCAsMDQ4PEBETFBUWHB0eHyIjJicoKissLS4wMjM0NTg5Oj0+P0BBQ0RGR0hJSktMTVBSU1RVVlhZW1xeYGFkZWZnaWprbW5wcXN0dXZ3eHl6e31+f4CBgoOEhYiJiouOj5CTlJWWl5iZHFKFVwAAAAFiS0dEcNgAbHQAAAJJSURBVHja7d3JUxNBFIDxxyARFRLEgCuKRMSoqHFBiRhAXNgMgkuM4hoQIST9/988kwOjb0I/W77vPDX1O0xNdXe9mhEhIiIibdGZu8/KlQNvdbGYO9YmcvrxpvNWY3moDeRUse789jab1Hxy3XmvMZ7MfO6ns6gUJTAPbjubSnpzb81ZdV39pntvZna7A0r0TWfYuw6VubNmiXbDKvRVU7Mrq9BlW3SzV2E+smOLdmMK9Gljs5tRoK9Zo18r0Hes0Z8V6AlrdE2BfggaNGjQoGMr5PdWDQHdujpbAg0aNGhz9Fhhb/0hoCsx5wygQYMGDRo0aNCgQYMGDRo0aNAJ0Ntx43XHW25UeLl/FQ/oSrtHFfOgQYMGDRo0aNCgQavQn/piap3nPxFz/T12LqBBgwYNGjRo0KBBgwYNGjRo0KBBgwYN+rCiqy1DK79CQLcr0KBBg/aHfmCN/qFA37ZGryvQo9boFQU6a40uKdDRljH6igItL2zN9W4NesgWPS8adMdHS3Mzq0LLJUv0nOjQ8tzOvJXWors+mD0cl0WLlvSGEfqW6NGSqVqQGzckCVpS8wbLu7OSDC0y8s0veWfqqCRGSzT6yt+Hkb9M9Ow3ePjHaBFJnR+fnJk96Kbu5zIx05J/g/5nAg0aNGjQoEGDBn0Y0JM5zw0q0GvWp6KzCvRCiOhiiOhciOjuRoBo9UiDKfpCiGh5EyL6VD1AtPE/OZRoeRIiOpoOEC2S3w0QLQMrAaJFLq42w0OLZPJP175+990jISKi/6LfVnyDpn2nrMsAAAAASUVORK5CYII=";
 
   constructor(
@@ -216,12 +218,11 @@ export class ProductOrderDetailsComponent implements OnInit {
           }
           // store logo
           this.storeLogo = environment.img_baseurl + 'uploads/' + this.commonService.store_details?._id + '/logo.png?v=' + this.params.order_id;
-          if (environment.production) {
-            this.getBase64FromImage(this.storeLogo)
-              .then(result => this.storeLogo = result)
-              .catch(err => console.error(err));
-          }
-          else this.storeLogo = environment.temp_logo;
+          this.storeLogoReady = false;
+          this.getBase64FromImage(this.storeLogo)
+            .then(result => this.storeLogo = result)
+            .catch(err => console.error(err))
+            .finally(() => this.storeLogoReady = true);
         }
         else console.log("response", result);
         setTimeout(() => { this.pageLoader = false; }, 500);
@@ -716,17 +717,19 @@ export class ProductOrderDetailsComponent implements OnInit {
       productInfo += ')';
     }
     this.commonService.custom_model.product_info = productInfo;
+    this.customizationPdfReady = false;
+    let imageJobs: Promise<any>[] = [];
     // customization
     if (this.commonService.custom_model.custom_list?.length) {
       for (let custom of this.commonService.custom_model.custom_list) {
         for (let cValue of custom.value) {
           cValue.temp_image = this.tempImage;
           if (cValue.image) {
-            if (environment.production) {
+            imageJobs.push(
               this.getBase64FromImage(this.imgBaseUrl + cValue.image)
                 .then(result => cValue.temp_image = result)
-                .catch(err => console.error(err));
-            }
+                .catch(err => console.error(err))
+            );
           }
         }
       }
@@ -736,15 +739,16 @@ export class ProductOrderDetailsComponent implements OnInit {
       for (let mmSet of this.commonService.custom_model.mm_sets) {
         mmSet.temp_image = this.tempImage;
         if (mmSet.image) {
-          if (environment.production) {
+          imageJobs.push(
             this.getBase64FromImage(this.imgBaseUrl + mmSet.image)
               .then(result => mmSet.temp_image = result)
-              .catch(err => console.error(err));
-          }
+              .catch(err => console.error(err))
+          );
         }
       }
     }
     this.modalService.open(modalName, { size: 'lg', scrollable: true });
+    Promise.all(imageJobs).then(() => this.customizationPdfReady = true);
   }
 
   findBaseAmount(amount, taxDetails) {
