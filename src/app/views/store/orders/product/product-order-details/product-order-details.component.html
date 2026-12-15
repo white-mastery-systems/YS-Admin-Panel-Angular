@@ -4368,8 +4368,8 @@
                                                                                                                             </div>
                                                                                                                           }
                                                                                                                           <div class="modal-footer">
-                                                                                                                            <button class="btn btn-wide btn-primary" (click)="generatePackingSlip()">
-                                                                                                                              Save as pdf
+                                                                                                                            <button class="btn btn-wide btn-primary" [disabled]="!storeLogoReady" (click)="generatePackingSlip()">
+                                                                                                                              {{ storeLogoReady ? 'Save as pdf' : 'Preparing...' }}
                                                                                                                             </button>
                                                                                                                           </div>
                                                                                                                         </div>
@@ -4457,8 +4457,8 @@
                                                                                                                               </div>
                                                                                                                             }
                                                                                                                             <div class="modal-footer">
-                                                                                                                              <button class="btn btn-wide btn-primary" (click)="generateCustomPackingSlip()">
-                                                                                                                                Save as pdf
+                                                                                                                              <button class="btn btn-wide btn-primary" [disabled]="!storeLogoReady" (click)="generateCustomPackingSlip()">
+                                                                                                                                {{ storeLogoReady ? 'Save as pdf' : 'Preparing...' }}
                                                                                                                               </button>
                                                                                                                             </div>
                                                                                                                           </div>
@@ -4479,8 +4479,8 @@
                                                                                                                               <app-customization-details></app-customization-details>
                                                                                                                             </div>
                                                                                                                             <div class="modal-footer">
-                                                                                                                              <button class="btn btn-wide btn-primary" (click)="generateCustomizatioPdf()">
-                                                                                                                                Save as pdf
+                                                                                                                              <button class="btn btn-wide btn-primary" [disabled]="!customizationPdfReady" (click)="generateCustomizatioPdf()">
+                                                                                                                                {{ customizationPdfReady ? 'Save as pdf' : 'Preparing...' }}
                                                                                                                               </button>
                                                                                                                             </div>
                                                                                                                           </div>
