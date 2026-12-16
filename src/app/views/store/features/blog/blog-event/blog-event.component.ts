@@ -461,10 +461,13 @@ export class BlogEventComponent implements OnInit, AfterViewChecked, OnDestroy {
         productCarousel: {
           class: ProductCarouselTool as any,
           config: {
-            catalogs: (this.commonService.catalog_list || []).map((catalog) => ({
-              _id: catalog._id,
-              name: catalog.name
-            }))
+            catalogs: [
+              { _id: 'new-arrivals', name: 'New Arrivals' },
+              ...(this.commonService.catalog_list || []).map((catalog) => ({
+                _id: catalog._id,
+                name: catalog.name
+              }))
+            ]
           }
         },
         productCta: {
